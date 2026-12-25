@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Dashboard de streaming de eventos simulados em tempo real.">
+  <title>StreamCloud Analytics</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="logo" aria-hidden="true">≋</span><div>StreamCloud <small>ANALYTICS</small></div></div>
+    <div class="top-status"><span id="dot" class="dot"></span><span id="connection">Conectando</span></div>
+  </header>
+  <main>
+    <div class="intro">
+      <div><div class="eyebrow">OBSERVABILIDADE · STREAMING</div><h1>Visão em tempo real</h1><p>Acompanhe o fluxo de eventos dos quatro módulos.</p></div>
+      <button id="toggle" class="control">Ⅱ Pausar fluxo</button>
+    </div>
+    <section class="metrics" aria-label="Indicadores dos últimos 60 segundos">
+      <article class="metric"><span class="metric-icon cyan">⌁</span><div class="metric-label">Eventos / min</div><strong id="rate">0</strong><small>Últimos 60 segundos</small></article>
+      <article class="metric"><span class="metric-icon violet">▣</span><div class="metric-label">Vendas</div><strong id="sales">0</strong><small>Pedidos simulados</small></article>
+      <article class="metric"><span class="metric-icon amber">➜</span><div class="metric-label">Entregas</div><strong id="delivery">0</strong><small>Eventos de entrega</small></article>
+      <article class="metric"><span class="metric-icon pink">◇</span><div class="metric-label">Transações</div><strong id="payment">0</strong><small>Pagamentos simulados</small></article>
+      <article class="metric"><span class="metric-icon green">▤</span><div class="metric-label">Servidores</div><strong id="server">0</strong><small>Eventos de monitoramento</small></article>
+    </section>
+    <section class="panel chart-panel">
+      <div class="panel-head"><div><div class="eyebrow">FLUXO DE EVENTOS</div><h2>Volume por intervalo</h2></div><span class="badge">60 segundos</span></div>
+      <div class="chart-wrap"><svg id="chart" viewBox="0 0 800 220" role="img" aria-label="Gráfico de eventos por intervalo de cinco segundos"></svg></div>
+      <div class="legend"><span class="legend-dot"></span> Eventos a cada 5 segundos</div>
+    </section>
+    <section class="panel feed">
+      <div class="panel-head"><div><div class="eyebrow">STREAM LIVE</div><h2>Eventos recentes</h2></div>
+        <label class="filter-label">Módulo <select id="filter"><option value="all">Todos</option><option value="sales">Vendas</option><option value="delivery">Entregas</option><option value="payment">Transações</option><option value="server">Servidores</option></select></label>
+      </div>
+      <div class="table-wrap"><table><thead><tr><th>Horário</th><th>Módulo</th><th>Evento</th><th>Valor</th></tr></thead><tbody id="rows"></tbody></table></div>
+      <p id="empty" class="empty">Aguardando eventos…</p>
+    </section>
+    <footer>StreamCloud Analytics · Dados simulados · Server-Sent Events</footer>
+  </main>
+</body>
+</html>
