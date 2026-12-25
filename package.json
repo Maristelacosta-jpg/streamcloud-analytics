@@ -5,7 +5,8 @@
   "description": "Dashboard de eventos em tempo real com Server-Sent Events",
   "scripts": {
     "start": "node server.js",
-    "test": "node --test"
+    "test": "node --test",
+    "build:preview": "node scripts/build-preview.js"
   },
   "engines": {
     "node": ">=20"
