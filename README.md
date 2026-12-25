@@ -6,6 +6,20 @@ Dashboard de streaming de dados em tempo real com Node.js e Server-Sent Events (
 
 A interface exibe indicadores dos últimos 60 segundos, gráfico de volume, tabela de eventos e filtros por módulo. O usuário pode pausar e retomar a conexão.
 
+## Prévia pública no GitHub Pages
+
+A pasta `docs/` contém uma versão estática do dashboard. Nela, os eventos são simulados no navegador e o status mostra **Simulação no navegador**. A versão com servidor Node.js e SSE continua disponível em `server.js`.
+
+Para publicar, abra **Settings → Pages**, selecione **Deploy from a branch**, a branch `main` e a pasta `/docs`. Salve e aguarde o endereço publicado.
+
+Ao alterar a interface em `public/`, atualize a prévia com:
+
+```bash
+npm run build:preview
+```
+
+Inclua as alterações de `docs/` no commit.
+
 ## Tecnologias
 
 - Node.js com módulos nativos
@@ -46,7 +60,7 @@ Abra http://localhost:3000.
 
 Use um serviço de hospedagem de contêineres compatível com conexões HTTP de longa duração. Construa a imagem com o Dockerfile, configure a porta indicada pela variável `PORT` e habilite o encaminhamento de SSE sem buffering. O endpoint `/health` pode ser usado para verificação de saúde. Confira preços e limites do provedor antes de ativar recursos.
 
-GitHub Pages hospeda arquivos estáticos e não executa este servidor Node.js. Para uma demonstração pública, publique o contêiner em um serviço que execute o backend.
+GitHub Pages hospeda arquivos estáticos e não executa este servidor Node.js. Para uma demonstração com SSE público, publique o contêiner em um serviço que execute o backend. A prévia do GitHub Pages funciona inteiramente no navegador.
 
 ## Arquitetura
 
