@@ -1,0 +1,13 @@
+{
+  "name": "streamcloud-analytics",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dashboard de eventos em tempo real com Server-Sent Events",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
