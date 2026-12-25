@@ -23,7 +23,7 @@ function startLocalSimulation() {
   };
   const types = Object.keys(labels);
   const pick = items => items[Math.floor(Math.random() * items.length)];
-  setConnection('Simulação local', true);
+  setConnection('Simulação no navegador', true);
   const publish = () => {
     const type = pick(types);
     const value = type === 'server' ? Math.round(10 + Math.random() * 80)
@@ -109,7 +109,7 @@ function render() {
 }
 
 function connect() {
-  if (location.protocol === 'file:') {
+  if (location.protocol === 'file:' || document.documentElement.dataset.demo === 'static') {
     startLocalSimulation();
     return;
   }
